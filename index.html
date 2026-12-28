@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070d1e">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Светлана, с Новым годом! Маленький зимний подарок от Егора — с любовью и самыми важными словами.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Светлана, с Новым годом! ♥">
+  <meta property="og:description" content="Для тебя — маленький зимний подарок. Нажми, и он откроется.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Светлана, с Новым годом! ♥">
+  <meta name="twitter:description" content="Для тебя — маленький зимний подарок. Нажми, и он откроется.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Светлане">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Светлана, с Новым годом! ♥</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cormorant-500-700-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400-700-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- ── Фон: небо, сияние, звёзды, снег ───────────────────────────── -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__glow sky__glow--teal"></div>
+    <div class="sky__glow sky__glow--gold"></div>
+    <div class="sky__glow sky__glow--plum"></div>
+    <div class="sky__stars" id="stars"></div>
+    <div class="sky__grain"></div>
+  </div>
+  <canvas id="snow" class="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ── SVG-иконки ─────────────────────────────────────────────────── -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 20.8s-7.2-4.4-9.2-8.8C1.2 8.6 3.2 5 6.8 5c2.1 0 3.9 1.1 5.2 2.9C13.3 6.1 15.1 5 17.2 5c3.6 0 5.6 3.6 4 7-2 4.4-9.2 8.8-9.2 8.8Z"/>
+      </symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 1.8c.7 5.8 3 8.1 8.8 8.8-5.8.7-8.1 3-8.8 8.8-.7-5.8-3-8.1-8.8-8.8 5.8-.7 8.1-3 8.8-8.8Z"/>
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M10 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/>
+        <path fill="currentColor" d="M18.5 13.5c.3 2.5 1.2 3.4 3.7 3.7-2.5.3-3.4 1.2-3.7 3.7-.3-2.5-1.2-3.4-3.7-3.7 2.5-.3 3.4-1.2 3.7-3.7Z" opacity=".85"/>
+        <path fill="currentColor" d="M18.8 2c.2 1.9.9 2.6 2.8 2.8-1.9.2-2.6.9-2.8 2.8-.2-1.9-.9-2.6-2.8-2.8 1.9-.2 2.6-.9 2.8-2.8Z" opacity=".7"/>
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="m4.5 7.5 7.5 5.6 7.5-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-ornament" viewBox="0 0 24 24">
+        <path d="M9 4.2h6M12 1.8v2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="12" cy="13.2" r="7.3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8.6 10.2c1 1.2 2.1 1.8 3.4 1.8s2.4-.6 3.4-1.8M9 15.6c.9.6 1.9.9 3 .9s2.1-.3 3-.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+      </symbol>
+      <symbol id="i-promise" viewBox="0 0 24 24">
+        <path d="M12 20.3s-6.8-4.2-8.7-8.3C1.7 8.6 3.6 5.2 7 5.2c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.4 0 5.3 3.4 3.7 6.8-1.9 4.1-8.7 8.3-8.7 8.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m8.8 11.8 2.2 2.2 4.3-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <rect x="3.5" y="9" width="17" height="11.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M3.5 13h17M12 9v11.5M12 9c-1.6-3.7-5.8-4.6-5.8-2 0 1.6 2.7 2 5.8 2Zm0 0c1.6-3.7 5.8-4.6 5.8-2 0 1.6-2.7 2-5.8 2ZM12 6.2V4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18.2V5.5l10-2v12.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="6.4" cy="18.2" rx="2.8" ry="2.3" fill="currentColor"/>
+        <ellipse cx="16.4" cy="15.8" rx="2.8" ry="2.3" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-note" viewBox="0 0 24 24">
+        <path d="M9 18.2V5.5l10-2v12.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="6.4" cy="18.2" rx="2.8" ry="2.3" fill="currentColor"/>
+        <ellipse cx="16.4" cy="15.8" rx="2.8" ry="2.3" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4.5 12h15m-5.5-5.5L19.5 12 14 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19.5 12h-15M10 6.5 4.5 12 10 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M12 7.2V12l3.3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <path d="M12 15V3.5m0 0L7.8 7.7M12 3.5l4.2 4.2M5 12.5v5.8A2.2 2.2 0 0 0 7.2 20.5h9.6a2.2 2.2 0 0 0 2.2-2.2v-5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-firework" viewBox="0 0 24 24">
+        <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        <circle cx="12" cy="4.5" r="1" fill="currentColor"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>
+        <circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="19.5" cy="12" r="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24">
+        <path d="M4 20c2.8-.4 4.7-1.3 6.2-2.8L19 8.4a2.1 2.1 0 0 0-3-3L7.2 14.2C5.6 15.7 4.7 17.4 4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m14.5 6.9 3 3M4 20l1.6-4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ── Обложка ────────────────────────────────────────────────────── -->
+  <section class="cover" id="cover" aria-labelledby="cover-title">
+    <header class="cover__top">
+      <div class="monogram" aria-label="Светлана и Егор">
+        <span>С</span><svg aria-hidden="true"><use href="#i-heart"/></svg><span>Е</span>
+      </div>
+      <button class="sound-btn sound-btn--cover" id="sound-cover" type="button" aria-pressed="false">
+        <span class="sound-btn__icon"><svg aria-hidden="true"><use href="#i-music"/></svg></span>
+        <span class="sound-btn__label">Включить музыку</span>
+      </button>
+    </header>
+
+    <div class="cover__inner">
+      <p class="eyebrow cover__eyebrow">Для самой любимой <span>•</span> Новый год 2027</p>
+      <h1 class="cover__title" id="cover-title">
+        <span class="cover__name">Светлана,</span>
+        <em>с Новым годом.</em>
+      </h1>
+
+      <div class="globe-stage">
+        <span class="globe-orbit globe-orbit--a" aria-hidden="true"></span>
+        <span class="globe-orbit globe-orbit--b" aria-hidden="true"></span>
+        <span class="globe-spark globe-spark--1" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+        <span class="globe-spark globe-spark--2" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+        <span class="globe-spark globe-spark--3" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+
+        <button class="globe" id="globe" type="button" aria-label="Встряхнуть снежный шар">
+          <span class="globe__halo" aria-hidden="true"></span>
+          <span class="globe__glass">
+            <img class="globe__scene" src="assets/globe-scene.svg" alt="" draggable="false">
+            <canvas class="globe__snow" id="globe-snow" aria-hidden="true"></canvas>
+            <span class="globe__shine" aria-hidden="true"></span>
+            <span class="globe__rim" aria-hidden="true"></span>
+          </span>
+          <span class="globe__collar" aria-hidden="true"></span>
+          <span class="globe__base" aria-hidden="true">
+            <span class="globe__plate">С <i>♥</i> Е</span>
+          </span>
+        </button>
+        <span class="globe-hint" aria-hidden="true">нажми на шар</span>
+      </div>
+
+      <p class="cover__subtitle">Я приготовил для тебя маленький зимний подарок.<br>Нажми — и он откроется.</p>
+
+      <div class="cover__actions">
+        <button class="btn btn--gold btn--lg btn--open" id="open-gift" type="button">
+          <span>Открыть подарок</span>
+          <svg aria-hidden="true"><use href="#i-gift"/></svg>
+        </button>
+        <p class="cover__note">
+          <svg aria-hidden="true"><use href="#i-note"/></svg>
+          Лучше в наушниках — внутри есть музыка
+        </p>
+      </div>
+    </div>
+
+    <footer class="cover__footer">
+      <span>Сделано с любовью</span><i>•</i><span>Егор для Светланы</span>
+    </footer>
+  </section>
+
+  <!-- ── Приложение ─────────────────────────────────────────────────── -->
+  <div class="app" id="app" hidden>
+    <header class="app-header">
+      <button class="brand" id="brand-home" type="button" aria-label="Вернуться к обложке">
+        <span class="brand__mono">С<i>♥</i>Е</span>
+        <span class="brand__text">
+          <b>Для Светланы</b>
+          <small>от Егора, с любовью</small>
+        </span>
+      </button>
+      <button class="sound-btn" id="sound-app" type="button" aria-pressed="false" aria-label="Включить музыку">
+        <span class="sound-btn__icon"><svg aria-hidden="true"><use href="#i-music"/></svg></span>
+        <span class="sound-btn__waves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </header>
+
+    <main class="main" id="main">
+
+      <!-- 1. Письмо -->
+      <section class="panel" id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" data-panel="letter" tabindex="-1">
+        <header class="panel__head">
+          <p class="eyebrow reveal">Самое важное</p>
+          <h2 class="panel__title reveal">Прости меня, <em>любимая</em></h2>
+          <p class="panel__lead reveal">Я не искал красивых слов. Я писал сердцем — и очень хочу, чтобы ты дочитала до конца.</p>
+        </header>
+
+        <article class="letter reveal" id="letter-card">
+          <span class="letter__corner letter__corner--tl" aria-hidden="true"></span>
+          <span class="letter__corner letter__corner--br" aria-hidden="true"></span>
+          <p class="letter__greeting" id="letter-greeting"></p>
+          <div class="letter__body" id="letter-body"></div>
+          <div class="letter__sign">
+            <div class="letter__sign-text">
+              <span id="letter-closing"></span>
+              <strong id="letter-signature"></strong>
+            </div>
+            <div class="wax-seal" aria-hidden="true"><span>Е</span></div>
+          </div>
+        </article>
+        <p class="letter__ps" id="letter-ps"></p>
+
+        <div class="next-row reveal">
+          <button class="btn btn--gold btn--wide" type="button" data-goto="reasons">
+            <span>Дальше: за что я тебя люблю</span>
+            <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Причины -->
+      <section class="panel panel--wide" id="panel-reasons" role="tabpanel" aria-labelledby="tab-reasons" data-panel="reasons" tabindex="-1" hidden>
+        <header class="panel__head">
+          <p class="eyebrow reveal">Только для тебя</p>
+          <h2 class="panel__title reveal">За что я тебя <em>люблю</em></h2>
+          <p class="panel__lead reveal">Здесь спрятано девять причин. Нажимай на шарики — внутри то, что я давно хотел тебе сказать.</p>
+        </header>
+
+        <div class="ornament-garden reveal" id="ornament-garden"></div>
+
+        <div class="complete-card reveal" id="reasons-complete" hidden>
+          <span class="complete-card__star" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+          <div>
+            <strong>Ты открыла все девять причин</strong>
+            <p>Но главная всё равно одна: я люблю тебя за то, что ты — ты. Моя Светлана.</p>
+          </div>
+        </div>
+
+        <div class="next-row reveal">
+          <button class="btn btn--gold btn--wide" type="button" data-goto="promises">
+            <span>Дальше: мои обещания</span>
+            <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Обещания -->
+      <section class="panel panel--wide" id="panel-promises" role="tabpanel" aria-labelledby="tab-promises" data-panel="promises" tabindex="-1" hidden>
+        <header class="panel__head">
+          <p class="eyebrow reveal">Не слова, а поступки</p>
+          <h2 class="panel__title reveal">Что я тебе <em>обещаю</em></h2>
+          <p class="panel__lead reveal">Я не обещаю быть идеальным. Я обещаю быть рядом и работать над собой — каждый день.</p>
+        </header>
+
+        <div class="promises-grid" id="promises-grid"></div>
+
+        <div class="promise-sign reveal">
+          <div class="promise-sign__text">
+            <p class="eyebrow">Слово Егора</p>
+            <p>Я обещаю. И готов доказывать это не словами, а каждый день.</p>
+          </div>
+          <div class="promise-sign__sig">
+            <span>Егор</span>
+            <small>31 декабря 2026</small>
+          </div>
+          <span class="wax-seal wax-seal--mini" aria-hidden="true"><span>Е</span></span>
+        </div>
+
+        <div class="next-row reveal">
+          <button class="btn btn--gold btn--wide" type="button" data-goto="newyear">
+            <span>Дальше: Новый год</span>
+            <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Новый год -->
+      <section class="panel" id="panel-newyear" role="tabpanel" aria-labelledby="tab-newyear" data-panel="newyear" tabindex="-1" hidden>
+        <header class="panel__head">
+          <p class="eyebrow reveal">С Новым, 2027 годом!</p>
+          <h2 class="panel__title reveal">Пусть этот год будет <em>нашим</em></h2>
+          <p class="panel__lead reveal">Пусть он принесёт тебе много поводов улыбаться. А я постараюсь, чтобы самых тёплых поводов было как можно больше.</p>
+        </header>
+
+        <div class="ny-hero reveal">
+          <div class="ny-year" aria-hidden="true">2027</div>
+          <div class="ny-words" aria-hidden="true">
+            <span>счастья</span><i>✦</i><span>тепла</span><i>✦</i><span>любви</span><i>✦</i><span>исполнения желаний</span>
+          </div>
+        </div>
+
+        <article class="wish-card reveal" id="wish-card">
+          <!-- Вопрос -->
+          <div class="wish-step" id="wish-idle">
+            <div class="wish-step__star" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></div>
+            <p class="eyebrow">Моё новогоднее желание</p>
+            <h3 class="wish-step__title">Встретить этот Новый год <em>с тобой</em></h3>
+            <p class="wish-step__text">Давай оставим всё лишнее в старом году и войдём в новый вместе. Ты и я. Под одним пледом, с одним желанием на двоих.</p>
+            <div class="wish-step__actions">
+              <button class="btn btn--gold btn--lg" id="answer-yes" type="button">
+                <span>Да, вместе</span>
+                <svg aria-hidden="true"><use href="#i-heart"/></svg>
+              </button>
+              <button class="btn btn--ghost" id="answer-wait" type="button">Мне нужно время</button>
+            </div>
+            <p class="wish-step__note">Я не обижусь, если тебе нужно подумать. Честно.</p>
+          </div>
+
+          <!-- Ответ «Да» -->
+          <div class="wish-step wish-step--yes" id="wish-yes" hidden>
+            <div class="wish-step__firework" aria-hidden="true"><svg><use href="#i-firework"/></svg></div>
+            <p class="eyebrow">Ура!</p>
+            <h3 class="wish-step__title">Я самый счастливый <em>человек на свете</em></h3>
+            <p class="wish-step__text">Спасибо, любимая. Я не подведу. Этот Новый год будет только нашим — тёплым, честным и самым лучшим.</p>
+            <div class="ticket" aria-label="Приглашение на Новый год">
+              <div class="ticket__top">
+                <span>Приглашение</span><span>№ 2027</span>
+              </div>
+              <div class="ticket__names">Светлана <i>+</i> Егор</div>
+              <div class="ticket__meta">
+                <span>31 декабря</span><span>•</span><span>там, где нам тепло</span>
+              </div>
+              <div class="ticket__dress">Дресс-код: объятия</div>
+              <span class="ticket__star" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+            </div>
+            <div class="wish-step__actions">
+              <button class="btn btn--gold btn--lg js-share" type="button" data-answer="yes">
+                <svg aria-hidden="true"><use href="#i-share"/></svg>
+                <span>Отправить Егору</span>
+              </button>
+              <button class="btn btn--ghost js-copy" type="button" data-answer="yes">Скопировать ответ</button>
+            </div>
+            <button class="link-btn js-back-to-wish" type="button">← Вернуться к вопросу</button>
+          </div>
+
+          <!-- Ответ «Мне нужно время» -->
+          <div class="wish-step wish-step--wait" id="wish-wait" hidden>
+            <div class="wish-step__clock" aria-hidden="true"><svg><use href="#i-clock"/></svg></div>
+            <p class="eyebrow">Я понимаю</p>
+            <h3 class="wish-step__title">Конечно, любимая. <em>Я рядом.</em></h3>
+            <p class="wish-step__text">Я не буду торопить и не обижусь. Побудь с собой столько, сколько нужно. Когда захочешь поговорить или просто помолчать вместе — я здесь.</p>
+            <div class="wish-step__actions">
+              <button class="btn btn--gold btn--lg js-share" type="button" data-answer="wait">
+                <svg aria-hidden="true"><use href="#i-share"/></svg>
+                <span>Отправить Егору</span>
+              </button>
+              <button class="btn btn--ghost js-copy" type="button" data-answer="wait">Скопировать ответ</button>
+            </div>
+            <button class="link-btn js-back-to-wish" type="button">← Вернуться к вопросу</button>
+          </div>
+        </article>
+
+        <footer class="app-footer reveal">
+          <span>С любовью, Егор</span><i>♥</i><span>Для Светланы</span><i>•</i><span>2027</span>
+        </footer>
+      </section>
+    </main>
+
+    <nav class="dock" aria-label="Разделы подарка" role="tablist">
+      <button class="dock__btn is-active" id="tab-letter" role="tab" aria-selected="true" aria-controls="panel-letter" data-tab="letter" type="button">
+        <svg aria-hidden="true"><use href="#i-mail"/></svg><span>Письмо</span>
+      </button>
+      <button class="dock__btn" id="tab-reasons" role="tab" aria-selected="false" aria-controls="panel-reasons" data-tab="reasons" tabindex="-1" type="button">
+        <svg aria-hidden="true"><use href="#i-ornament"/></svg><span>Причины</span>
+      </button>
+      <button class="dock__btn" id="tab-promises" role="tab" aria-selected="false" aria-controls="panel-promises" data-tab="promises" tabindex="-1" type="button">
+        <svg aria-hidden="true"><use href="#i-promise"/></svg><span>Обещания</span>
+      </button>
+      <button class="dock__btn" id="tab-newyear" role="tab" aria-selected="false" aria-controls="panel-newyear" data-tab="newyear" tabindex="-1" type="button">
+        <svg aria-hidden="true"><use href="#i-sparkles"/></svg><span>Новый год</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ── Модальное окно «Причина» ───────────────────────────────────── -->
+  <div class="modal" id="reason-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="reason-heading" tabindex="-1">
+      <button class="modal__close" type="button" data-close-modal aria-label="Закрыть">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="modal__ornament" id="modal-ornament" aria-hidden="true"><span></span></div>
+      <p class="eyebrow" id="reason-count">Причина 1 из 9</p>
+      <h3 class="modal__heading" id="reason-heading">Причина, по которой я тебя люблю</h3>
+      <p class="modal__text" id="reason-text"></p>
+      <div class="modal__dots" id="modal-dots" aria-hidden="true"></div>
+      <div class="modal__nav">
+        <button class="icon-btn" id="reason-prev" type="button" aria-label="Предыдущая причина">
+          <svg aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </button>
+        <span class="modal__progress" id="reason-progress">1 / 9</span>
+        <button class="icon-btn" id="reason-next" type="button" aria-label="Следующая причина">
+          <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>Светлана, с Новым годом!</h1>
+      <p>Прости меня, любимая. Я много думал о том, что произошло, и понял главное: дело не в том, кто был прав. Я обидел тебя — и мне по-настоящему больно от того, что тебе было больно. Прости.</p>
+      <p>Я не хочу оправдываться. Я хочу услышать тебя, понять, что ты чувствуешь, и признать свою ошибку — без «но» и без условий. Ты — самый близкий мне человек, и я люблю тебя по-настоящему.</p>
+      <p>Я очень хочу, чтобы этот Новый год мы встретили вместе — без старых обид, с теплом и с чистого листа. Но если тебе нужно время, я пойму. Я рядом. Твой Егор.</p>
+    </div>
+  </noscript>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/music.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
